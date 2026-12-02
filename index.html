@@ -129,6 +129,12 @@ p{margin:0 0 1em}
 .hud__clock small{font-family:var(--sans); font-weight:500; font-size:12px;
   color:rgba(255,255,255,.62); letter-spacing:.02em}
 .hud__clock span{font-family:var(--display); font-weight:700; font-size:14px; color:var(--lime)}
+/* Benzin ships no GSUB features, so font-variant-numeric:tabular-nums has nothing
+   to switch to, and its digits are far from equal (the "1" is 0.40em against the
+   "3" at 1.01em). Each digit therefore gets its own fixed cell, which keeps the
+   countdown a constant width and stops it shunting the nav as it counts down. */
+.hud__clock .dig{display:inline-block; width:1.02em; text-align:center}
+.hud__clock{flex:none}
 /* the countdown steps aside only where it would crowd the links */
 @media(min-width:881px) and (max-width:1080px){.hud__clock{display:none}}
 @media(max-width:560px){.hud__clock{padding-left:12px} .hud__clock small{display:none}
@@ -138,7 +144,7 @@ p{margin:0 0 1em}
 
 /* links: small, open, obviously clickable */
 .hud__nav{margin-left:auto; display:flex; align-items:center; gap:32px}
-.hud__nav a:not(.btn){position:relative; cursor:pointer; text-decoration:none;
+.hud__nav a:not(.btn){position:relative; cursor:pointer; text-decoration:none; white-space:nowrap;
   font-family:var(--sans); font-weight:600; font-size:14px; letter-spacing:.04em;
   color:rgba(255,255,255,.86); padding:8px 2px; transition:color .15s}
 .hud__nav a:not(.btn)::after{content:''; position:absolute; left:0; right:0; bottom:0;
@@ -758,16 +764,47 @@ footer{background:var(--ink); padding:58px 0 26px}
   var clockVal = document.getElementById('clockVal');
   var clockLabel = document.querySelector('.hud__clock small');
   function pad(n){ return (n < 10 ? '0' : '') + n; }
+
+  /* Build the clock once as fixed cells: two digit cells per unit, each in its own
+     constant-width box, then only the digits change on each tick. Days are padded
+     to two as well, so the string never changes length either. */
+  var clockCells = null;
+  function buildClock(){
+    clockVal.textContent = '';
+    clockCells = [];
+    ['d','h','m','s'].forEach(function(unit, i){
+      if (i) clockVal.appendChild(document.createTextNode(' '));
+      var pair = [];
+      for (var n = 0; n < 2; n++){
+        var cell = document.createElement('span');
+        cell.className = 'dig';
+        cell.textContent = '-';
+        clockVal.appendChild(cell);
+        pair.push(cell);
+      }
+      clockVal.appendChild(document.createTextNode(unit));
+      clockCells.push(pair);
+    });
+  }
+  function paintClock(parts){
+    for (var i = 0; i < 4; i++){
+      var txt = parts[i];
+      if (clockCells[i][0].textContent !== txt[0]) clockCells[i][0].textContent = txt[0];
+      if (clockCells[i][1].textContent !== txt[1]) clockCells[i][1].textContent = txt[1];
+    }
+  }
   function tick(){
     var diff = GATES - Date.now();
     if (diff <= 0){
+      clockCells = null;
       clockVal.textContent = 'Open now';
       if (clockLabel) clockLabel.textContent = 'The festival is';
       return;
     }
+    if (!clockCells) buildClock();
     var s = Math.floor(diff / 1000);
-    clockVal.textContent = Math.floor(s/86400) + 'd ' + pad(Math.floor(s/3600)%24) + 'h ' +
-                           pad(Math.floor(s/60)%60) + 'm ' + pad(s%60) + 's';
+    paintClock([pad(Math.floor(s/86400)), pad(Math.floor(s/3600)%24),
+                pad(Math.floor(s/60)%60), pad(s%60)]);
   }
   tick(); setInterval(tick, 1000);
 
