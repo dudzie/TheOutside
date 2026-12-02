@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Outside 2026 | Monday 28 December, Boundary Prime Events, Madina</title>
-<meta name="description" content="The Outside 2026. Monday 28 December 2026, gates open 12:00 pm. Boundary Prime Events, Madina, Accra. Tickets from GH¢80.">
+<meta name="description" content="The Outside 2026. Monday 28 December 2026, gates open 12:00 pm. Boundary Prime Events, Madina, Accra.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
@@ -484,8 +484,8 @@ footer{background:var(--ink); padding:58px 0 26px}
 
     <section class="presale" id="presale" aria-label="Pre-sale countdown">
       <div class="presale__head">
-        <p class="presale__tag" id="presaleTag">Pre-sale ends December 1st</p>
-        <p class="presale__sub" id="presaleSub">Secure your Ticket before prices increase.</p>
+        <p class="presale__tag" id="presaleTag">Pre-sale ends December 3rd</p>
+        <p class="presale__sub" id="presaleSub">Our general discount for Outside Tickets ends on the 3rd. Ticket prices will rise slightly. Buy yours now to avoid the rush!</p>
       </div>
       <div class="presale__clock" id="presaleClock">
         <div class="unit"><span class="unit__n" id="psD">--</span><span class="unit__l">Days</span></div>
@@ -500,15 +500,15 @@ footer{background:var(--ink); padding:58px 0 26px}
       <div class="tier tier--best">
         <span class="tier__flag">Pre-sale tickets</span>
         <h3>Single ticket</h3>
-        <span class="price">GH&#8373;80</span>
+        <span class="price" id="priceSingle">GH&#8373;80</span>
         <p>For one person. It lets you into every area of the festival, from the gates opening at 12:00 pm until the end at 9:00 pm.</p>
         <a class="btn btn--wide" href="https://creion.app/events/the-outside-oyx63" target="_blank" rel="noopener noreferrer"><span class="coin" aria-hidden="true"></span>Buy single ticket</a>
       </div>
       <div class="tier">
         <span class="tier__flag">Pre-sale tickets</span>
         <h3>Double ticket</h3>
-        <span class="price">GH&#8373;150</span>
-        <p>Two tickets in one purchase. You pay GH&#8373;10 less than buying two single tickets.</p>
+        <span class="price" id="priceDouble">GH&#8373;150</span>
+        <p id="doubleNote">Two tickets in one purchase. You pay GH&#8373;10 less than buying two single tickets.</p>
         <a class="btn btn--alt btn--wide" href="https://creion.app/events/the-outside-oyx63" target="_blank" rel="noopener noreferrer"><span class="coin" aria-hidden="true"></span>Buy double ticket</a>
       </div>
     </div>
@@ -788,8 +788,31 @@ footer{background:var(--ink); padding:58px 0 26px}
     targets.forEach(function(t){ if (t) spy.observe(t); });
   }
 
-  /* ---------- pre-sale countdown: ends 1 December 2026, 23:59:59 GMT ---------- */
-  var PRESALE_END = Date.UTC(2026, 11, 1, 23, 59, 59);
+  /* ---------- pre-sale countdown: ends 3 December 2026, 23:59:59 GMT ---------- */
+  var PRESALE_END = Date.UTC(2026, 11, 3, 23, 59, 59);   // Ghana runs on GMT year round
+
+  /* Ticket prices by stage. The markup ships with the pre-sale values, and the
+     page swaps to standard the moment PRESALE_END passes, including on a fresh
+     load after the deadline. Keep the pre-sale figures here in step with the
+     markup above if either changes. */
+  var CEDI = '\u20B5';
+  var PRICES = {
+    presale:  { single:'GH'+CEDI+'80',  double:'GH'+CEDI+'150', saving:'10', flag:'Pre-sale tickets' },
+    standard: { single:'GH'+CEDI+'100', double:'GH'+CEDI+'180', saving:'20', flag:'Standard tickets' }
+  };
+  function applyPrices(stage){
+    var t = PRICES[stage]; if (!t) return;
+    var single = document.getElementById('priceSingle');
+    var double_ = document.getElementById('priceDouble');
+    var note = document.getElementById('doubleNote');
+    if (single) single.textContent = t.single;
+    if (double_) double_.textContent = t.double;
+    if (note) note.textContent = 'Two tickets in one purchase. You pay GH' + CEDI + t.saving +
+                                ' less than buying two single tickets.';
+    Array.prototype.forEach.call(document.querySelectorAll('.tier__flag'), function(f){
+      f.textContent = t.flag;
+    });
+  }
   var psWrap = document.getElementById('presale');
   var psSub  = document.getElementById('presaleSub');
   var psCell = { d:document.getElementById('psD'), h:document.getElementById('psH'),
@@ -801,8 +824,9 @@ footer{background:var(--ink); padding:58px 0 26px}
     var left = PRESALE_END - Date.now();
     if (left <= 0){
       psWrap.classList.add('is-closed');
-      document.getElementById('presaleTag').textContent = 'Pre-sale ended December 1st';
-      psSub.textContent = 'Pre-sale pricing has ended. Tickets are still on sale at the standard price.';
+      document.getElementById('presaleTag').textContent = 'Pre-sale ended December 3rd';
+      psSub.textContent = 'The general discount has ended. Tickets are still on sale at the standard price.';
+      applyPrices('standard');
       if (psTimer){ clearInterval(psTimer); psTimer = null; }
       return;
     }
@@ -814,19 +838,6 @@ footer{background:var(--ink); padding:58px 0 26px}
   }
   psTick();
   if (!psWrap.classList.contains('is-closed')) psTimer = setInterval(psTick, 1000);
-
-  // nudge the headline once, the first time the section comes into view
-  var psTag = document.getElementById('presaleTag');
-  if (psTag && !reduced && window.IntersectionObserver){
-    var psSeen = new IntersectionObserver(function(entries, obs){
-      entries.forEach(function(entry){
-        if (!entry.isIntersecting) return;
-        psTag.classList.add('is-nudged');
-        obs.disconnect();                 // fires once, never again
-      });
-    }, { threshold: 0.4 });
-    psSeen.observe(psWrap);
-  }
 
   /* one-shot nudge on the pre-sale headline the first time it scrolls in */
   var psTag = document.getElementById('presaleTag');
