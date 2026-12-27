@@ -113,7 +113,18 @@ p{margin:0 0 1em}
 .hud__nav a.btn{font-family:var(--sans); font-size:17px; letter-spacing:.015em;
   min-height:44px; padding:10px 20px; box-shadow:4px 4px 0 var(--deep);
   margin-left:8px; white-space:nowrap}
-@media(max-width:880px){.hud__nav a:not(.btn){display:none} .hud__nav a.btn{margin-left:0}}
+/* Mirrors the home page: below 1000px the section links drop away and one
+   link stays beside the ticket button, with a 44px tap target. Here that link
+   is Home, since most people arrive on this page straight from a text. */
+@media(max-width:999px){
+  .hud__nav a:not(.btn){display:none}
+  .hud__nav a.nav__home{display:inline-flex; align-items:center; min-height:44px;
+    padding:8px 2px; color:var(--lime)}
+  /* the tap target is 44px tall, so the underline is lifted back up
+     under the text instead of sitting at the foot of the box */
+  .hud__nav a.nav__home::after{transform:scaleX(1); bottom:11px}
+  .hud__nav a.btn{margin-left:0}
+}
 @media(max-width:560px){.hud__nav a.btn{font-size:15px; padding:10px 15px}}
 @media(max-width:430px){.hud__logo{height:28px}}
 
@@ -246,7 +257,7 @@ footer{background:var(--ink); padding:58px 0 26px}
     <a href="/"><img class="hud__oasis" src="/assets/img/logo-1.png" alt="The Oasis Collective"></a>
     <a href="/"><img class="hud__logo" src="/assets/img/logo-2.png" alt="The Outside"></a>
     <nav class="hud__nav" aria-label="Main">
-      <a href="/">Home</a>
+      <a class="nav__home" href="/">Home</a>
       <a href="/#about">About</a>
       <a href="/#zones">What happens</a>
       <a href="/key-info" aria-current="page">Key info</a>

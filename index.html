@@ -139,17 +139,19 @@ p{margin:0 0 1em}
    links there is no width at which both fit inside the 1160px bar. It stays
    on phones and small tablets, which is where most people open the page. */
 @media(min-width:1000px){.hud__clock{display:none}}
-@media(max-width:560px){.hud__clock{padding-left:12px} .hud__clock small{display:none}
-  .hud__clock span{font-size:13px}
-  .hud__nav a.btn{font-size:15px; padding:10px 15px; white-space:nowrap}}
-/* Phone widths: the two brand marks, the countdown and the ticket button do
-   not all fit. Measured on the real markup, the button hung 19px off the
-   right edge at 390px (iPhone 12-15) and 28px at 381px, which also gave the
-   page a horizontal scroll. The button is the one that has to survive, so
-   the countdown stands down below 415px and the button is trimmed a little
-   up to 430px. */
-@media(max-width:430px){.hud__nav a.btn{font-size:14px; padding:10px 12px}}
-@media(max-width:414px){.hud__clock{display:none}}
+/* Wherever the section links are hidden the bar also carries Key info, so the
+   countdown drops its "Gates open in" label and runs compact. */
+@media(max-width:999px){.hud__clock{padding-left:12px} .hud__clock small{display:none}
+  .hud__clock span{font-size:13px}}
+@media(max-width:560px){.hud__nav a.btn{font-size:15px; padding:10px 15px; white-space:nowrap}}
+/* Phone widths: the brand mark, the countdown, the Key info link and the
+   ticket button do not all fit. The countdown alone is 176px, and on the old
+   build the ticket button already hung 19px off the right edge at 390px
+   (iPhone 12-15), which gave those phones a horizontal scroll. The countdown
+   is the one that gives way: with it gone there is room to spare, so the
+   button keeps its full size and Key info keeps its place. The countdown
+   returns at 561px, where it fits again. */
+@media(max-width:560px){.hud__clock{display:none}}
 
 /* links: small, open, obviously clickable */
 .hud__nav{margin-left:auto; display:flex; align-items:center; gap:26px}
@@ -164,7 +166,18 @@ p{margin:0 0 1em}
 .hud__nav a[aria-current="true"]{color:var(--lime)}
 .hud__nav a[aria-current="true"]::after{transform:scaleX(1)}
 .hud__nav a.btn{margin-left:8px; white-space:nowrap}
-@media(max-width:999px){.hud__nav a:not(.btn){display:none} .hud__nav a.btn{margin-left:0}}
+/* Below 1000px the section links drop away, but Key info is the page people
+   are sent to by text, so it stays beside the ticket button with a 44px tap
+   target and its underline always on. */
+@media(max-width:999px){
+  .hud__nav a:not(.btn){display:none}
+  .hud__nav a.nav__key{display:inline-flex; align-items:center; min-height:44px;
+    padding:8px 2px; color:var(--lime)}
+  /* the tap target is 44px tall, so the underline is lifted back up
+     under the text instead of sitting at the foot of the box */
+  .hud__nav a.nav__key::after{transform:scaleX(1); bottom:11px}
+  .hud__nav a.btn{margin-left:0}
+}
 @media(max-width:430px){.hud__logo{height:28px}}
 
 /* ---------- 1. hero: video, logo, title, one line, one button ---------- */
@@ -435,7 +448,7 @@ footer{background:var(--ink); padding:58px 0 26px}
     <a href="#about">About</a>
     <a href="#zones">What happens</a>
     <a href="#highlights">Highlights</a>
-    <a href="/key-info">Key info</a>
+    <a class="nav__key" href="/key-info">Key info</a>
     <a class="btn btn--sm" href="https://creion.app/events/the-outside-oyx63" target="_blank" rel="noopener noreferrer"><span class="coin" aria-hidden="true"></span>Buy tickets</a>
   </nav>
   </div>
