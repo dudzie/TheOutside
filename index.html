@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Outside 2026 | Monday 28 December, Boundary Prime Events, Madina</title>
-<meta name="description" content="The Outside 2026. Monday 28 December 2026, gates open 12:00 pm. Boundary Prime Events, Madina, Accra.">
+<meta name="description" content="The Outside 2026. Monday 28 December 2026, gates open 11:30 am. Boundary Prime Events, Madina, Accra.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
@@ -135,15 +135,24 @@ p{margin:0 0 1em}
    countdown a constant width and stops it shunting the nav as it counts down. */
 .hud__clock .dig{display:inline-block; width:1.02em; text-align:center}
 .hud__clock{flex:none}
-/* the countdown steps aside only where it would crowd the links */
-@media(min-width:881px) and (max-width:1080px){.hud__clock{display:none}}
+/* The countdown steps aside wherever the nav links are showing: with five
+   links there is no width at which both fit inside the 1160px bar. It stays
+   on phones and small tablets, which is where most people open the page. */
+@media(min-width:1000px){.hud__clock{display:none}}
 @media(max-width:560px){.hud__clock{padding-left:12px} .hud__clock small{display:none}
   .hud__clock span{font-size:13px}
   .hud__nav a.btn{font-size:15px; padding:10px 15px; white-space:nowrap}}
-@media(max-width:380px){.hud__clock{display:none}}
+/* Phone widths: the two brand marks, the countdown and the ticket button do
+   not all fit. Measured on the real markup, the button hung 19px off the
+   right edge at 390px (iPhone 12-15) and 28px at 381px, which also gave the
+   page a horizontal scroll. The button is the one that has to survive, so
+   the countdown stands down below 415px and the button is trimmed a little
+   up to 430px. */
+@media(max-width:430px){.hud__nav a.btn{font-size:14px; padding:10px 12px}}
+@media(max-width:414px){.hud__clock{display:none}}
 
 /* links: small, open, obviously clickable */
-.hud__nav{margin-left:auto; display:flex; align-items:center; gap:32px}
+.hud__nav{margin-left:auto; display:flex; align-items:center; gap:26px}
 .hud__nav a:not(.btn){position:relative; cursor:pointer; text-decoration:none; white-space:nowrap;
   font-family:var(--sans); font-weight:600; font-size:14px; letter-spacing:.04em;
   color:rgba(255,255,255,.86); padding:8px 2px; transition:color .15s}
@@ -155,7 +164,7 @@ p{margin:0 0 1em}
 .hud__nav a[aria-current="true"]{color:var(--lime)}
 .hud__nav a[aria-current="true"]::after{transform:scaleX(1)}
 .hud__nav a.btn{margin-left:8px; white-space:nowrap}
-@media(max-width:880px){.hud__nav a:not(.btn){display:none} .hud__nav a.btn{margin-left:0}}
+@media(max-width:999px){.hud__nav a:not(.btn){display:none} .hud__nav a.btn{margin-left:0}}
 @media(max-width:430px){.hud__logo{height:28px}}
 
 /* ---------- 1. hero: video, logo, title, one line, one button ---------- */
@@ -426,6 +435,7 @@ footer{background:var(--ink); padding:58px 0 26px}
     <a href="#about">About</a>
     <a href="#zones">What happens</a>
     <a href="#highlights">Highlights</a>
+    <a href="/key-info">Key info</a>
     <a class="btn btn--sm" href="https://creion.app/events/the-outside-oyx63" target="_blank" rel="noopener noreferrer"><span class="coin" aria-hidden="true"></span>Buy tickets</a>
   </nav>
   </div>
@@ -478,7 +488,7 @@ footer{background:var(--ink); padding:58px 0 26px}
       </div>
       <div class="details__cell">
         <b>Time</b>
-        <span>Gates open 12:00 pm</span>
+        <span>Gates open 11:30 am</span>
         <em>Music runs until 9:00 pm (GMT)</em>
       </div>
       <div class="details__cell">
@@ -507,7 +517,7 @@ footer{background:var(--ink); padding:58px 0 26px}
         <span class="tier__flag">Pre-sale tickets</span>
         <h3>Single ticket</h3>
         <span class="price" id="priceSingle">GH&#8373;80</span>
-        <p>For one person. It lets you into every area of the festival, from the gates opening at 12:00 pm until the end at 9:00 pm.</p>
+        <p>For one person. It lets you into every area of the festival, from the gates opening at 11:30 am until the end at 9:00 pm.</p>
         <a class="btn btn--wide" href="https://creion.app/events/the-outside-oyx63" target="_blank" rel="noopener noreferrer"><span class="coin" aria-hidden="true"></span>Buy single ticket</a>
       </div>
       <div class="tier">
@@ -539,7 +549,7 @@ footer{background:var(--ink); padding:58px 0 26px}
       <div class="know">
         <h3>Good to know</h3>
         <ul>
-          <li>Come early. Gates open at 12:00 pm.</li>
+          <li>Come early. Gates open at 11:30 am.</li>
           <li>The last performance finishes at 9:00 pm.</li>
           <li>Food and drinks are on sale at the market inside.</li>
           <li>The festival is outdoors, so wear clothes and shoes you are comfortable in.</li>
@@ -640,7 +650,7 @@ footer{background:var(--ink); padding:58px 0 26px}
 
       <div class="panel" id="panel">
         <h3 class="panel__name" id="zoneName">MAIN GATE</h3>
-        <p class="panel__when" id="zoneWhen">Opens at 12:00 pm</p>
+        <p class="panel__when" id="zoneWhen">Opens at 11:30 am</p>
         <p class="panel__text" id="zoneText"></p>
         <ul id="zoneList"></ul>
         <div class="panel__nav">
@@ -741,7 +751,7 @@ footer{background:var(--ink); padding:58px 0 26px}
       </div>
       <div>
         <h2>THE DAY</h2>
-        <p>Monday, 28 December 2026. Gates open at 12:00 pm. The festival runs until 9:00 pm.</p>
+        <p>Monday, 28 December 2026. Gates open at 11:30 am. The festival runs until 9:00 pm.</p>
         <p><a class="venue venue--foot" href="https://maps.app.goo.gl/nY9aTFFbcKpkGqou6" target="_blank" rel="noopener noreferrer"><svg class="venue__pin" viewBox="0 0 10 11" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="0" width="4" height="2"/><rect x="1" y="2" width="8" height="4"/><rect x="3" y="6" width="4" height="2"/><rect x="4" y="8" width="2" height="3"/></svg>Boundary Prime Events &amp; Conferences, Madina, Accra</a></p>
         <a class="btn btn--sm" href="https://creion.app/events/the-outside-oyx63" target="_blank" rel="noopener noreferrer" style="margin-top:8px"><span class="coin" aria-hidden="true"></span>Buy tickets</a>
         <p class="script" style="font-size:40px; margin:26px 0 0">See you outside</p>
@@ -760,7 +770,7 @@ footer{background:var(--ink); padding:58px 0 26px}
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- countdown to the gates opening ---------- */
-  var GATES = Date.UTC(2026, 11, 28, 12, 0, 0); // 12:00 pm, Ghana time (GMT)
+  var GATES = Date.UTC(2026, 11, 28, 11, 30, 0); // 11:30 am, Ghana time (GMT)
   var clockVal = document.getElementById('clockVal');
   var clockLabel = document.querySelector('.hud__clock small');
   function pad(n){ return (n < 10 ? '0' : '') + n; }
@@ -809,7 +819,11 @@ footer{background:var(--ink); padding:58px 0 26px}
   tick(); setInterval(tick, 1000);
 
   /* ---------- highlight the section you are looking at ---------- */
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.hud__nav a:not(.btn)'));
+  /* Only in-page anchors take part in the scroll-spy. The Key info link points
+     at another page, and passing "/key-info" to querySelector throws, which
+     would take down every script below this line. */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.hud__nav a:not(.btn)'))
+    .filter(function(a){ return (a.getAttribute('href') || '').charAt(0) === '#'; });
   var targets  = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
   if (window.IntersectionObserver){
     var spy = new IntersectionObserver(function(entries){
@@ -928,9 +942,9 @@ footer{background:var(--ink); padding:58px 0 26px}
   // The stage mix position, front of house, the artiste village and the
   // generators are on the plan as plain structures with no marker and no entry here.
   var ZONES = [
-    { name:'MAIN GATE', when:'Opens at 12:00 pm',
+    { name:'MAIN GATE', when:'Opens at 11:30 am',
       text:'The way in, at the top right of the site. Have your ticket ready on your phone before you reach the gate.',
-      list:['One entrance for everyone','Gates open at 12:00 pm','Bags are checked on the way in'] },
+      list:['One entrance for everyone','Gates open at 11:30 am','Bags are checked on the way in'] },
     { name:'MAINSTAGE', when:'Afternoon and evening',
       text:'This is where the main shows happen. More than 20 gospel artists, live bands and dance groups perform here, one after the other.',
       list:['Live bands and singers','Dance groups between the shows','Big screens, so you can see from far away'] },
@@ -1077,7 +1091,7 @@ footer{background:var(--ink); padding:58px 0 26px}
   go(0); start();
 
   /* ---------- footer band ---------- */
-  var line = 'MONDAY 28 DECEMBER 2026 \u25AA GATES OPEN 12:00 PM \u25AA BOUNDARY PRIME EVENTS, MADINA \u25AA ';
+  var line = 'MONDAY 28 DECEMBER 2026 \u25AA GATES OPEN 11:30 AM \u25AA BOUNDARY PRIME EVENTS, MADINA \u25AA ';
   var row = document.getElementById('band');
   var half = document.createElement('span');
   half.textContent = line.repeat(3);
